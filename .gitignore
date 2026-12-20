@@ -1,0 +1,11 @@
+# Bank soal TIDAK ikut ke repo publik (soal berasal dari ebook/tryout berhak cipta).
+# Situs publik lalu memakai mode "impor bank": tiap perangkat mengimpor bank-bundle.json sendiri.
+# Jika repo PRIVAT dan Anda memakai hosting yang bisa dari repo privat, hapus dua baris di bawah.
+data/bank.json
+data/img/
+bank-bundle.json
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

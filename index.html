@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Platform belajar dan bank soal SKD CPNS: materi per kisi-kisi, latihan TKP dan TIU dengan pembahasan, simulasi sesuai KepmenPANRB 674/2026.">
+<meta name="theme-color" content="#1d3a6b">
+<title>Belajar SKD CPNS · TKP dan TIU</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/" aria-label="Beranda">
+      <span class="brand-mark" aria-hidden="true">SKD</span>
+      <span class="brand-txt"><b>Belajar SKD</b><small>TKP · TIU · Simulasi</small></span>
+    </a>
+    <button class="navtoggle" id="navtoggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" class="nav" aria-label="Navigasi utama">
+      <a href="#/" data-nav="home">Beranda</a>
+      <a href="#/tkp" data-nav="tkp">TKP</a>
+      <a href="#/tiu" data-nav="tiu">TIU</a>
+      <a href="#/simulasi" data-nav="simulasi">Simulasi</a>
+      <a href="#/riwayat" data-nav="riwayat">Riwayat</a>
+      <a href="#/bank" data-nav="bank">Bank soal</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="loading" id="boot">Memuat bank soal…</div>
+</main>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-t">
+  <div class="modal-box">
+    <h3 id="modal-t"></h3>
+    <div id="modal-b"></div>
+    <div class="modal-act" id="modal-a"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="foot">
+  <p>Aturan ujian: KepmenPANRB No. 674 Tahun 2026. Soal disalin dari materi dan bank soal milik pemilik situs untuk belajar pribadi; sumber tercantum di setiap soal.</p>
+</footer>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

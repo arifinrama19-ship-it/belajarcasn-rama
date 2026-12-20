@@ -1,0 +1,321 @@
+{
+ "meta": {
+  "aturan": "KepmenPANRB No. 674 Tahun 2026 (ditetapkan 20 November 2026)",
+  "url": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+  "skd": {
+   "waktu": 100,
+   "twk": {
+    "n": 30,
+    "maks": 150,
+    "ambang": 65,
+    "nilai": "Benar 5, salah/kosong 0"
+   },
+   "tiu": {
+    "n": 35,
+    "maks": 175,
+    "ambang": 80,
+    "nilai": "Benar 5, salah/kosong 0"
+   },
+   "tkp": {
+    "n": 45,
+    "maks": 225,
+    "ambang": 166,
+    "nilai": "Tiap opsi 1–5, kosong 0"
+   }
+  },
+  "catatan": "Komposisi per sub-kisi di simulasi tidak diatur resmi. Pembagian di aplikasi ini adalah perkiraan agar semua sub-kisi muncul."
+ },
+ "tkp": {
+  "judul": "Tes Karakteristik Pribadi",
+  "ringkas": "45 soal, tiap opsi bernilai 1–5, kosong 0. Maksimal 225, ambang batas 166 (rata-rata sekitar 3,7 per soal).",
+  "umum": [
+   "Baca peran Anda di soal (petugas, atasan, rekan, warga). Jawaban terbaik adalah tindakan ideal untuk peran itu.",
+   "Pilih tindakan yang aktif dan menyelesaikan masalah, bukan pasif, menghindar, atau melempar tanggung jawab.",
+   "Tetap dalam aturan: solusi yang melanggar SOP, adil, atau kewenangan nilainya rendah walau terlihat menolong.",
+   "Opsi 4 dan 5 sering mirip. Pilih yang paling tuntas dan paling sesuai kewenangan, lalu lanjut. Jangan habiskan waktu.",
+   "Jawab semua soal karena tidak ada nilai minus. Soal kosong bernilai 0."
+  ],
+  "umumSumber": "Ringkasan dari Materi TKP SKD CPNS 2024 dan materi Al Faiz di folder Rama, ditulis ulang. Nilai dasar ASN BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.",
+  "kisi": [
+   {
+    "id": "pelayanan",
+    "nama": "Pelayanan publik",
+    "ikon": "☺",
+    "tujuan": "Menampilkan kemampuan memberikan pelayanan terbaik kepada publik sesuai tugasnya.",
+    "materi": [
+     "Pelayanan publik adalah kegiatan untuk memenuhi kebutuhan pelayanan sesuai peraturan bagi setiap warga dan penduduk, berupa barang, jasa, dan/atau pelayanan administratif (UU No. 25 Tahun 2009).",
+     "Prinsip yang harus terpenuhi: kepentingan umum, kepastian hukum (sesuai aturan), keterbukaan (transparan), akuntabilitas, efisiensi dan efektivitas.",
+     "Profesi yang sering muncul: front office, customer service, teller bank, guru, tenaga kesehatan, dan pemangku kepentingan (pimpinan, manajer, kepala daerah)."
+    ],
+    "tips": [
+     "Utamakan kebutuhan masyarakat: pilih jawaban yang peduli dan memberi solusi sesuai masalahnya.",
+     "Beri kebermanfaatan luas: solusi yang berguna bagi sebanyak mungkin orang.",
+     "Patuhi SOP tanpa mengabaikan pelayanan prima: sesuai prosedur, tetapi tetap melayani.",
+     "Penuhi hak pengguna layanan: informasi jelas dan transparan.",
+     "Sopan, informatif, komunikatif: ramah, jelas, dan sabar.",
+     "Adil dan tanpa perlakuan istimewa, termasuk untuk keluarga atau kenalan."
+    ],
+    "sumber": "Materi Al Faiz \"Kelas TKP Pelayanan Publik\" dan \"Amazing Pelayanan Publik\" (folder Rama); KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan)"
+   },
+   {
+    "id": "jejaring",
+    "nama": "Jejaring kerja",
+    "ikon": "⚭",
+    "tujuan": "Membangun dan memelihara kolaborasi, baik di dalam maupun di luar organisasi.",
+    "materi": [
+     "Nilai yang paling sering menjadi kunci: Kolaboratif dan Harmonis.",
+     "Konteks soal: rapat, tim proyek, rekan baru, konflik dengan rekan, relasi bisnis, kepemimpinan tim."
+    ],
+    "tips": [
+     "Ambil inisiatif membuka komunikasi, misalnya mengajak bertemu atau bertanya kendala.",
+     "Selesaikan konflik dengan klarifikasi dua arah, bukan menjauh atau membalas.",
+     "Kepentingan tugas di atas perasaan pribadi.",
+     "Libatkan pihak terkait (rapat koordinasi) saat masalah menyangkut banyak orang.",
+     "Hindari: mengklaim ide orang lain, memaksakan pendapat, atau langsung melapor tanpa mencoba bicara."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); pola jawaban skor 5 dirangkum Claude dari pembahasan bank soal di aplikasi ini."
+   },
+   {
+    "id": "sosbud",
+    "nama": "Sosial budaya",
+    "ikon": "❖",
+    "tujuan": "Membangun hubungan sosial yang positif dengan menghargai keragaman latar belakang sosial budaya.",
+    "materi": [
+     "Nilai kunci: Harmonis (menghargai setiap orang apa pun latar belakangnya).",
+     "Konteks soal: perbedaan agama dan suku, adat setempat, hidup bertetangga, musyawarah RT/RW, gotong royong."
+    ],
+    "tips": [
+     "Hormati perbedaan tanpa syarat dan tanpa mengharap balasan.",
+     "Inklusif: libatkan semua golongan (misalnya salam atau doa untuk semua).",
+     "Selesaikan masalah lingkungan lewat musyawarah atau pengurus (RT/RW, pemerintah desa).",
+     "Ikuti adat setempat selama tidak bertentangan dengan keyakinan.",
+     "Hindari: prasangka, diskriminasi, memihak yang akrab, atau membalas."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); pola jawaban dirangkum Claude dari pembahasan bank soal."
+   },
+   {
+    "id": "tik",
+    "nama": "Adaptasi TIK",
+    "ikon": "⚙",
+    "tujuan": "Menyesuaikan diri dengan perkembangan teknologi informasi dan komunikasi dan memanfaatkannya secara bijak.",
+    "materi": [
+     "Nilai kunci: Adaptif dan Kompeten.",
+     "Konteks soal: aplikasi baru di kantor, digitalisasi layanan, keamanan data, gangguan sistem, media sosial, pinjol."
+    ],
+    "tips": [
+     "Sambut teknologi baru dan mau belajar, jangan bertahan pada cara lama.",
+     "Saat sistem bermasalah, hubungi pihak yang tepat (teknisi IT) dan dokumentasikan.",
+     "Jaga keamanan data dan baca ketentuan layanan digital dengan saksama.",
+     "Jujur dalam pelaporan digital, jangan memanipulasi data.",
+     "Hindari: memprotes kebijakan teknologi, menunda, atau tindakan ilegal (meretas balik)."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); pola jawaban dirangkum Claude dari pembahasan bank soal."
+   },
+   {
+    "id": "prof",
+    "nama": "Profesionalisme",
+    "ikon": "⚖",
+    "tujuan": "Menampilkan keahlian di bidangnya dengan mengedepankan akuntabilitas dan integritas.",
+    "materi": [
+     "Nilai kunci: Akuntabel, Kompeten, Loyal.",
+     "Konteks soal: tugas mendadak atau lembur, tenggat, promosi rekan, kepemimpinan, mengembangkan diri, kejujuran kepada klien."
+    ],
+    "tips": [
+     "Tuntaskan tugas yang menjadi tanggung jawab, komunikasikan bila ada benturan kepentingan pribadi.",
+     "Utamakan kewajiban utama yang mendesak, lalu jelaskan kepada pihak terkait.",
+     "Mau belajar dan mengambil tantangan baru.",
+     "Jujur dan terbuka, termasuk saat ada kesalahan.",
+     "Hindari: berbohong, melimpahkan tugas, iri, atau menurunkan kualitas kerja."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); pola jawaban dirangkum Claude dari pembahasan bank soal."
+   },
+   {
+    "id": "antiradikal",
+    "nama": "Anti radikalisme",
+    "ikon": "⚑",
+    "tujuan": "Berpikir dan bertindak bijak, menolak kekerasan dan pemaksaan kehendak, serta menerima perbedaan yang tidak bertentangan dengan ideologi bangsa.",
+    "materi": [
+     "Pegangan: Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika.",
+     "Konteks soal: konten radikal di internet, ceramah atau ajakan kelompok ekstrem, rekan yang terpapar, mantan narapidana terorisme, separatisme."
+    ],
+    "tips": [
+     "Klarifikasi dulu sebelum menuduh (tanyakan, cek fakta).",
+     "Gunakan jalur resmi: laporkan kepada pihak berwenang bila ada ancaman nyata.",
+     "Lawan dengan cara damai: edukasi moderat, narasi positif, fakta terpercaya.",
+     "Rangkul, misalnya mendukung deradikalisasi, bukan mengucilkan.",
+     "Hindari: kekerasan, main hakim sendiri, ikut-ikutan, atau membiarkan."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); pola jawaban dirangkum Claude dari pembahasan bank soal."
+   }
+  ]
+ },
+ "tiu": {
+  "judul": "Tes Intelegensia Umum",
+  "ringkas": "35 soal, benar 5, salah/kosong 0. Maksimal 175, ambang batas 80 (minimal 16 benar).",
+  "umum": [
+   "Kerjakan yang paling cepat untuk Anda dulu, tandai yang lama lalu kembali.",
+   "Gunakan opsi jawaban: sering lebih cepat menguji opsi daripada menghitung dari nol.",
+   "Jangan cari pola rumit sebelum mengecek pola sederhana (deret).",
+   "Kalau satu soal numerik terlalu lama, lompati dulu."
+  ],
+  "umumSumber": "Ringkasan trik dari e-book di folder Rama (lihat trik/Ringkasan-Trik-di-Ebook-SKD.md).",
+  "kisi": [
+   {
+    "id": "silogisme",
+    "grup": "Verbal",
+    "nama": "Silogisme",
+    "tujuan": "Bernalar deduktif dengan menghubungkan premis-premis yang diberikan.",
+    "materi": [
+     "Kesimpulan harus pasti benar dari premis, bukan anggapan umum.",
+     "Semua/setiap = seluruh anggota. Sebagian/beberapa/sementara = tidak semua.",
+     "Premis negatif → kesimpulan negatif. Premis 'sebagian' → kesimpulan 'sebagian'.",
+     "Rumus: p→q, q→r maka p→r. Modus ponens: p→q, p maka q. Modus tollens: p→q, ¬q maka ¬p.",
+     "Kontraposisi ¬q→¬p setara dengan p→q. Konvers (q→p) dan invers (¬p→¬q) tidak setara."
+    ],
+    "tips": [
+     "Gambar diagram lingkaran untuk soal semua/sebagian.",
+     "Coret opsi yang memuat informasi baru di luar premis.",
+     "Waspadai jebakan 'membenarkan akibat': p→q dan q tidak berarti p."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); Ebook SUPERJITU hlm 142–146 dan Materi Tips dan Trik CPNS hlm 14–15 (folder Rama)."
+   },
+   {
+    "id": "induktif",
+    "grup": "Verbal",
+    "nama": "Penalaran induktif",
+    "tujuan": "Menemukan pola, tren, atau prinsip umum dari informasi yang terpisah.",
+    "materi": [
+     "Dari beberapa fakta khusus ditarik kesimpulan umum yang paling mungkin.",
+     "Kesimpulan induktif tidak boleh melampaui data (hindari generalisasi berlebihan)."
+    ],
+    "tips": [
+     "Cari kesamaan di semua data, lalu pilih opsi yang paling didukung semua data."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan). Bank soal Rama belum memuat soal penalaran induktif, jadi bagian latihannya ditandai perlu dilengkapi."
+   },
+   {
+    "id": "analitis",
+    "grup": "Verbal",
+    "nama": "Analitis",
+    "tujuan": "Mengurai informasi kompleks dan menyusun keputusan yang valid berdasarkan syarat dan batasan.",
+    "materi": [
+     "Jenis: urutan (umur, tinggi, nilai), posisi duduk (baris atau melingkar), jadwal, pengelompokan.",
+     "Tidak ada rumus khusus: terjemahkan soal ke gambar atau tabel."
+    ],
+    "tips": [
+     "Buat kotak kosong sebanyak objek, pasang aturan yang pasti (posisi mutlak) lebih dulu.",
+     "Tulis aturan sebagai tanda > atau < lalu gabungkan.",
+     "Uji tiap opsi terhadap semua syarat."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); materi Viracun Penalaran Analitik hlm 4–5 (folder Rama)."
+   },
+   {
+    "id": "berhitung",
+    "grup": "Numerik",
+    "nama": "Berhitung",
+    "tujuan": "Mengukur kemampuan hitung sederhana.",
+    "materi": [
+     "Urutan operasi: kurung, pangkat, kali/bagi, tambah/kurang.",
+     "a² − b² = (a − b)(a + b). 49 × 51 = (50 − 1)(50 + 1).",
+     "Persen bolak-balik: a% dari b = b% dari a.",
+     "Hafal pecahan penting: 1/8 = 12,5%, 3/8 = 37,5%, 1/3 ≈ 33,3%."
+    ],
+    "tips": [
+     "Lihat angka satuan dan coret opsi yang ujungnya beda.",
+     "Bulatkan untuk perkiraan, tapi hati-hati bila opsi berdekatan."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); Handbook TIU Seri 2 Numerik dan JadiASN Hitung Cepat (folder Rama)."
+   },
+   {
+    "id": "deret",
+    "grup": "Numerik",
+    "nama": "Deret angka",
+    "tujuan": "Melihat pola hubungan antarangka.",
+    "materi": [
+     "Pola dasar: selisih tetap, selisih bertingkat, kali/bagi, kuadrat/kubik, bergantian.",
+     "Deret loncat: pisahkan suku ganjil dan genap.",
+     "Deret kelompok: bagi per tiga atau per empat."
+    ],
+    "tips": [
+     "Tulis selisih antarsuku dulu. Jika tidak terlihat, coba loncat satu.",
+     "Untuk tabel, cari rumus yang berlaku di semua baris."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); Materi Tips dan Trik CPNS hlm 8–12 (folder Rama)."
+   },
+   {
+    "id": "perbandingan",
+    "grup": "Numerik",
+    "nama": "Perbandingan kuantitatif",
+    "tujuan": "Menarik kesimpulan dari dua atau tiga data kuantitatif.",
+    "materi": [
+     "Hitung nilai X dan Y masing-masing lalu bandingkan.",
+     "Jika nilai bergantung pada variabel bebas (bisa positif/negatif/nol), jawabannya 'tidak dapat ditentukan'."
+    ],
+    "tips": [
+     "Uji dengan beberapa nilai: 0, 1, negatif, pecahan.",
+     "Perhatikan urutan opsi karena bisa berbeda tiap soal."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); modul Hubungan Kuantitas X dan Y (folder Rama)."
+   },
+   {
+    "id": "cerita",
+    "grup": "Numerik",
+    "nama": "Soal cerita",
+    "tujuan": "Menganalisis informasi kuantitatif dalam bentuk cerita.",
+    "materi": [
+     "Senilai: kiri naik, kanan naik. a/b = c/x.",
+     "Berbalik nilai: kiri naik, kanan turun. pekerja × waktu = tetap; kecepatan × waktu = jarak.",
+     "Pekerja tambahan: tambahan = pekerja awal × (waktu awal − waktu baru) ÷ waktu baru.",
+     "Pekerjaan berhenti: tambahan = P × L ÷ S (S = sisa waktu rencana)."
+    ],
+    "tips": [
+     "Tulis yang diketahui dalam tabel dua kolom, tentukan senilai atau berbalik.",
+     "Coret angka yang bisa disederhanakan sebelum mengalikan."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); materi Al Faiz Perbandingan Senilai dan Tak Senilai (folder Rama)."
+   },
+   {
+    "id": "serial",
+    "grup": "Figural",
+    "nama": "Serial gambar",
+    "tujuan": "Melihat pola hubungan dalam bentuk gambar.",
+    "materi": [
+     "Pola umum: rotasi (45°, 90°), pergeseran posisi, penambahan/pengurangan unsur, pergantian warna, pola berulang."
+    ],
+    "tips": [
+     "Ikuti satu objek saja dulu dari gambar ke gambar, tulis polanya (misalnya +1, putar 90°).",
+     "Eliminasi opsi yang melanggar satu pola, lalu cek pola berikutnya."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); materi Al Faiz Kelas TIU Figural Part 2 (folder Rama)."
+   },
+   {
+    "id": "analogi",
+    "grup": "Figural",
+    "nama": "Analogi gambar",
+    "tujuan": "Membandingkan dua gambar yang berhubungan lalu menerapkan hubungan itu pada situasi lain.",
+    "materi": [
+     "Cari semua perubahan dari gambar 1 ke gambar 2 (putar, cermin, warna, jumlah), lalu terapkan sama persis ke gambar 3."
+    ],
+    "tips": [
+     "Catat perubahan satu per satu, jangan hanya kesan umum.",
+     "Waspadai opsi yang hanya menerapkan sebagian perubahan."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); Handbook TIU Seri 3 Figural (folder Rama)."
+   },
+   {
+    "id": "matriks",
+    "grup": "Figural",
+    "nama": "Penalaran matriks",
+    "tujuan": "Memahami pola dari berbagai perspektif (baris dan kolom) dan menentukan bagian yang melengkapi.",
+    "materi": [
+     "Cek pola per baris dan per kolom: kotak 1 + kotak 2 = kotak 3, hitung jumlah unsur, rotasi, atau pergeseran."
+    ],
+    "tips": [
+     "Mulai dari baris yang lengkap, uji polanya di baris lain.",
+     "Gunakan kolom sebagai cek kedua."
+    ],
+    "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); materi Al Faiz Kelas TIU Figural Part 2 (folder Rama)."
+   }
+  ]
+ }
+}
