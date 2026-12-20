@@ -42,7 +42,7 @@ assets/js/store.js         penyimpanan (localStorage + IndexedDB)
 assets/js/ui.js            komponen kecil (modal, toast, ilustrasi)
 assets/img/favicon.svg
 data/kisi.json             kisi-kisi, materi, strategi per kisi
-data/bank.json             bank soal (tidak ikut repo publik, lihat di bawah)
+data/bank.json             bank soal (ikut repo, langsung ter-deploy)
 data/img/                  gambar soal figural (tidak ikut repo publik)
 tools/validate_bank.py     cek format bank soal
 tools/bundle_bank.py       gabungkan bank + gambar jadi satu file untuk diimpor
@@ -62,15 +62,21 @@ python -m http.server 8000
 
 ## Bank soal: dari mana dan bagaimana dimuat
 
-Urutan pemuatan: (1) bank yang pernah diimpor di perangkat itu (IndexedDB), (2) `data/bank.json` di situs, (3) bila tidak ada keduanya, halaman meminta impor. Materi kisi-kisi tetap bisa dibaca tanpa bank.
+Urutan pemuatan: `data/bank.json` di situs dipakai lebih dulu. Bank yang diimpor di satu perangkat (IndexedDB) hanya dipakai bila versinya lebih baru dari bank situs. Materi kisi-kisi tetap bisa dibaca tanpa bank.
 
-Soal berasal dari ebook, tryout, dan latihan milik pemilik situs, yang punya hak cipta penerbitnya. Karena itu `.gitignore` bawaan **tidak** memasukkan `data/bank.json` dan `data/img/` ke repo. Cara pakai di situs publik:
+Sejak 20 Des 2026 `data/bank.json` dan `data/img/` **ikut disimpan di repo** (pilihan pemilik), jadi tidak perlu impor file di tiap perangkat. Catatan: soal yang berasal dari ebook/tryout berhak cipta penerbitnya, dan repo ini publik.
 
-1. Di komputer: `python tools/bundle_bank.py` → menghasilkan `bank-bundle.json` (gambar sudah di dalamnya).
-2. Simpan file itu di tempat pribadi (Google Drive, HP).
-3. Buka situs, menu **Bank soal → Pilih file**, pilih `bank-bundle.json`. Cukup sekali per perangkat/browser.
+### Menambah atau mengubah soal (tanpa unggah ulang)
 
-Jika repo dibuat **privat** dan hosting-nya bisa dari repo privat (misalnya Netlify atau Cloudflare Pages), hapus baris bank dari `.gitignore` supaya soal langsung ikut ter-deploy.
+Lewat GitHub di browser:
+1. Buka `data/bank.json` di repo, klik ikon pensil (Edit).
+2. Tambahkan objek soal baru ke dalam `items` (contoh format di bawah). Gunakan `id` yang belum dipakai.
+3. Naikkan `version` di bagian atas (misal `2026.12.21`), supaya perangkat yang pernah impor bank lama ikut memakai bank baru.
+4. Klik **Commit changes**. Workflow memeriksa format bank, lalu situs ter-update dalam 1–2 menit (lihat tab **Actions**; tanda merah berarti format salah, situs lama tetap jalan).
+
+Lewat komputer: edit `data/bank.json`, jalankan `python tools/validate_bank.py`, lalu `git commit` dan `git push`.
+
+Soal bergambar: unggah gambar ke `data/img/`, lalu isi `"img": "data/img/nama.png"` pada soal.
 
 ### Format soal (`data/bank.json`)
 
@@ -119,7 +125,7 @@ Sumber TWK: Tryout 14 Paket SKD CPNS, EBOOK SKD CPNS 2026 (Soal SKD dan Jawaban)
 
 ## Deploy ke GitHub Pages
 
-1. Buat repo baru di GitHub, lalu unggah isi folder ini (tanpa `data/bank.json` dan `data/img/` bila repo publik):
+1. Buat repo baru di GitHub, lalu unggah isi folder ini:
    ```bash
    git init && git add . && git commit -m "Platform belajar SKD"
    git branch -M main
@@ -128,7 +134,7 @@ Sumber TWK: Tryout 14 Paket SKD CPNS, EBOOK SKD CPNS 2026 (Soal SKD dan Jawaban)
    ```
 2. Di GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Workflow `.github/workflows/pages.yml` berjalan otomatis setiap push ke `main`. Alamat situs muncul di tab **Actions** dan di Settings → Pages (`https://USERNAME.github.io/NAMA-REPO/`).
-4. Buka situs, impor `bank-bundle.json` di menu Bank soal.
+4. Bank soal di `data/bank.json` langsung terpakai. Impor `bank-bundle.json` lewat menu Bank soal hanya perlu bila ingin mencoba bank lain di satu perangkat.
 
 Catatan: GitHub Pages dari repo **privat** hanya tersedia di paket berbayar (Pro/Team/Enterprise). Semua jalur file di aplikasi relatif, jadi situs juga jalan di sub-folder dan di Netlify/Cloudflare Pages tanpa pengaturan tambahan.
 

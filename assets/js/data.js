@@ -33,11 +33,13 @@ async function fetchJson(url) {
 export async function loadAll() {
   state.kisi = await fetchJson('data/kisi.json');
   let bank = null;
+  let site = null;
+  try { site = await fetchJson('data/bank.json'); } catch (e) { site = null; }
   const imported = await idbGet('bank');
-  if (imported) { bank = imported; state.source = 'impor'; }
-  if (!bank) {
-    try { bank = await fetchJson('data/bank.json'); state.source = 'situs'; } catch (e) { bank = null; }
-  }
+  // Bank di situs dipakai, kecuali bank impor di perangkat ini versinya lebih baru.
+  if (imported && (!site || String(imported.version || '') > String(site.version || ''))) {
+    bank = imported; state.source = 'impor';
+  } else if (site) { bank = site; state.source = 'situs'; }
   if (bank) setBank(bank);
   return !!bank;
 }
