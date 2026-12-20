@@ -315,6 +315,24 @@
      "Gunakan kolom sebagai cek kedua."
     ],
     "sumber": "KepmenPANRB No. 674 Tahun 2026, Lampiran I huruf F.1 (diparafrasakan); materi Al Faiz Kelas TIU Figural Part 2 (folder Rama)."
+   },
+   {
+    "id": "kosakata",
+    "grup": "Verbal (tambahan)",
+    "tambahan": true,
+    "nama": "Sinonim & antonim",
+    "tujuan": "Bukan sub-kisi KepmenPANRB 674/2026. Soal sinonim/antonim banyak ada di bank soal lama Anda, jadi tetap disediakan sebagai latihan kosakata (berguna untuk analogi dan bacaan). Tidak dipakai di simulasi.",
+    "materi": [
+     "Sinonim: kata yang maknanya sama atau paling dekat (konklusi = kesimpulan).",
+     "Antonim: kata yang maknanya berlawanan (nisbi >< mutlak).",
+     "Perhatikan kata serapan yang bunyinya mirip tetapi maknanya beda (elaborasi vs kolaborasi)."
+    ],
+    "tips": [
+     "Buat kalimat contoh dengan kata soal, lalu ganti dengan tiap opsi.",
+     "Buang opsi yang hanya mirip bunyi.",
+     "Catat kata baru di buku catatan kesalahan."
+    ],
+    "sumber": "Dirangkum Claude dari pembahasan soal sinonim/antonim di bank soal."
    }
   ]
  },

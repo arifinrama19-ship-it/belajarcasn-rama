@@ -82,7 +82,11 @@ kisi={
  {"id":"matriks","grup":"Figural","nama":"Penalaran matriks","tujuan":"Memahami pola dari berbagai perspektif (baris dan kolom) dan menentukan bagian yang melengkapi.",
   "materi":["Cek pola per baris dan per kolom: kotak 1 + kotak 2 = kotak 3, hitung jumlah unsur, rotasi, atau pergeseran."],
   "tips":["Mulai dari baris yang lengkap, uji polanya di baris lain.","Gunakan kolom sebagai cek kedua."],
-  "sumber":K674+"; materi Al Faiz Kelas TIU Figural Part 2 (folder Rama)."}]}}
+  "sumber":K674+"; materi Al Faiz Kelas TIU Figural Part 2 (folder Rama)."},
+ {"id":"kosakata","grup":"Verbal (tambahan)","tambahan":True,"nama":"Sinonim & antonim","tujuan":"Bukan sub-kisi KepmenPANRB 674/2026. Soal sinonim/antonim banyak ada di bank soal lama Anda, jadi tetap disediakan sebagai latihan kosakata (berguna untuk analogi dan bacaan). Tidak dipakai di simulasi.",
+  "materi":["Sinonim: kata yang maknanya sama atau paling dekat (konklusi = kesimpulan).","Antonim: kata yang maknanya berlawanan (nisbi >< mutlak).","Perhatikan kata serapan yang bunyinya mirip tetapi maknanya beda (elaborasi vs kolaborasi)."],
+  "tips":["Buat kalimat contoh dengan kata soal, lalu ganti dengan tiap opsi.","Buang opsi yang hanya mirip bunyi.","Catat kata baru di buku catatan kesalahan."],
+  "sumber":"Dirangkum Claude dari pembahasan soal sinonim/antonim di bank soal."}]}}
 
 # ---- TWK (ditambahkan 20 Des 2026). Tujuan diparafrasakan dari Lampiran I huruf F.1.a KepmenPANRB 674/2026.
 RANGKUM = "; materi dirangkum Claude dari pembahasan bank soal di aplikasi dan peraturan yang disebut."

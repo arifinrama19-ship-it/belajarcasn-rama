@@ -84,7 +84,7 @@ export function viewHome(root) {
 export function viewIndex(root, sub) {
   markVisited(sub);
   const K = state.kisi[sub]; const st = kisiStats();
-  const groups = sub === 'tiu' ? ['Verbal', 'Numerik', 'Figural'] : [null];
+  const groups = sub === 'tiu' ? ['Verbal', 'Numerik', 'Figural', ...new Set(K.kisi.map(k => k.grup).filter(g => !['Verbal', 'Numerik', 'Figural'].includes(g)))] : [null];
   root.innerHTML = `
   <h1>${esc(SUBNAMA[sub])}: ${esc(K.judul)}</h1>
   <p class="muted">${esc(K.ringkas)}</p>
@@ -110,16 +110,17 @@ export function viewKisi(root, sub, id) {
   root.innerHTML = `
   <p class="small"><a href="#/${sub}">‹ ${SUBNAMA[sub]}</a></p>
   <h1>${esc(k.nama)}</h1>
-  <div class="info"><b>Tujuan resmi:</b> ${esc(k.tujuan)} <span class="muted tiny">(KepmenPANRB 674/2026, diparafrasakan)</span></div>
+  ${k.tambahan ? `<div class="note"><b>Latihan tambahan.</b> ${esc(k.tujuan)}</div>` : `<div class="info"><b>Tujuan resmi:</b> ${esc(k.tujuan)} <span class="muted tiny">(KepmenPANRB 674/2026, diparafrasakan)</span></div>`}
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>Materi inti</h3><ul class="clean">${k.materi.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
     <div class="card"><h3>Strategi menjawab</h3><ul class="clean">${k.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
   </div>
   <p class="tiny muted">Sumber: ${esc(k.sumber)}</p>
   <h2>Paket latihan</h2>
+  ${pk.some(p => p.claude) ? '<p class="small muted">Paket awal berisi soal dari sumber. Paket berlabel <span class="pill claude">buatan Claude</span> berisi soal latihan tambahan yang ditulis Claude.</p>' : ''}
   ${pk.length ? `<div class="grid g3">${pk.map(p => { const b = paketBest(p.id); return `<div class="card">
       <div class="row"><h3 style="margin:0">Paket ${p.no}</h3><span class="sp"></span>${b === null ? '<span class="pill">belum</span>' : `<span class="pill ${b >= 74 ? 'ok' : 'warn'}">terbaik ${b}%</span>`}</div>
-      <p class="small muted">${p.ids.length} soal${p.lengkap ? '' : ` · <span class="hl">kurang ${PAKET_SIZE - p.ids.length} soal, perlu dilengkapi</span>`}</p>
+      <p class="small muted">${p.ids.length} soal${p.claude ? ` · <span class="pill claude">${p.claude === p.ids.length ? 'buatan Claude' : p.claude + ' buatan Claude'}</span>` : ''}${p.lengkap ? '' : ` · <span class="hl">kurang ${PAKET_SIZE - p.ids.length} soal, perlu dilengkapi</span>`}</p>
       <div class="row"><button class="btn teal sm" data-start="${p.id}" data-mode="latihan">Latihan</button><button class="btn sm" data-start="${p.id}" data-mode="ujian">Mode ujian (${Math.round(lim(p) / 60)} mnt)</button></div>
     </div>`; }).join('')}</div>` : !state.bank ? `<div class="note"><b>Bank soal belum dimuat.</b> Materi di atas bisa dibaca tanpa bank. Untuk latihan, <a href="#/bank">impor bank soal</a> dulu.</div>` : `<div class="note"><b>Perlu dilengkapi.</b> Bank soal Anda belum memuat soal untuk kisi ini, jadi belum ada paket latihan. Tambahkan soal bersumber lewat menu Bank soal.</div>`}
   ${sisa > 0 ? `<p class="small muted">${sisa} soal lain di kisi ini belum cukup untuk satu paket ${PAKET_SIZE} soal, jadi hanya dipakai di simulasi.</p>` : ''}
@@ -182,16 +183,23 @@ export function viewTryout(root) {
   const tot = r => Object.values(r.per).reduce((a, p) => a + p.s, 0);
   const lolos = r => SUBS.every(s => r.per[s] && lulusText(s, r.per[s].s, r.per[s].max).ok);
   const chrono = H.slice().reverse();
-  root.innerHTML = `
-  <h1>Tryout SKD</h1>
-  <p class="muted">${TRYOUT_COUNT} paket tryout, masing-masing ${m.twk.n + m.tiu.n + m.tkp.n} soal (TWK ${m.twk.n}, TIU ${m.tiu.n}, TKP ${m.tkp.n}) dalam ${m.waktu} menit, urutan TWK → TIU → TKP seperti CAT BKN. Berbeda dari simulasi, soal tiap paket <b>selalu sama</b>, jadi nilai bisa dibandingkan saat diulang.</p>
-  <div class="grid g3">${TO.map(t => { const att = H.filter(r => r.ref === t.id); const best = att.length ? Math.max(...att.map(tot)) : null; const last = att[0];
+  const card = t => { const att = H.filter(r => r.ref === t.id); const best = att.length ? Math.max(...att.map(tot)) : null; const last = att[0];
+    const per = SUBS.map(s => t.ids.filter(id => state.byId.get(id).sub === s).length);
     return `<div class="card">
-      <div class="row"><h3 style="margin:0">Tryout ${t.no}</h3><span class="sp"></span>${last ? `<span class="pill ${lolos(last) ? 'ok' : 'bad'}">${lolos(last) ? 'lolos ambang' : 'belum lolos'}</span>` : '<span class="pill">belum</span>'}</div>
-      <p class="small">${t.ids.length} soal · ${m.waktu} menit</p>
+      <div class="row"><h3 style="margin:0">${esc(t.nama)}</h3><span class="sp"></span>${last ? `<span class="pill ${lolos(last) ? 'ok' : 'bad'}">${lolos(last) ? 'lolos ambang' : 'belum lolos'}</span>` : '<span class="pill">belum</span>'}</div>
+      <p class="small">${t.ids.length} soal (TWK ${per[0]}, TIU ${per[1]}, TKP ${per[2]}) · ${m.waktu} menit</p>
+      ${t.asal === 'sumber' ? `<p class="small muted">Sumber: ${esc(t.sumber)}. Urutan soal sesuai sumber${t.ids.length < 110 ? `; ${110 - t.ids.length} soal (bergambar/terpotong) tidak bisa diambil` : ''}.</p>` : ''}
       <p class="small muted">${att.length ? `${att.length}× dikerjakan · terakhir ${tot(last)} · terbaik ${best}` : 'Belum pernah dikerjakan'}${t.ulang ? ` · ${t.ulang} soal juga ada di tryout sebelumnya` : ''}</p>
       <div class="row"><button class="btn teal sm" data-to="${t.id}">${att.length ? 'Ulangi' : 'Mulai'}</button>${last ? `<a class="btn ghost sm" href="#/hasil/${last.id}">Hasil terakhir</a>` : ''}</div>
-    </div>`; }).join('')}</div>
+    </div>`; };
+  const src = TO.filter(t => t.asal === 'sumber'), mix = TO.filter(t => t.asal !== 'sumber');
+  root.innerHTML = `
+  <h1>Tryout SKD</h1>
+  <p class="muted">Semua tryout ${m.waktu} menit dengan urutan TWK → TIU → TKP seperti CAT BKN. Soal tiap tryout <b>selalu sama</b>, jadi nilai bisa dibandingkan saat diulang.</p>
+  ${src.length ? `<h2>Tryout dari sumber (${src.length})</h2><p class="small muted">Paket tryout asli dari bahan Anda. Soal TKP di paket ini hanya punya satu jawaban terbaik di sumber, jadi opsi lain diberi skor 1 oleh aplikasi.</p><div class="grid g3">${src.map(card).join('')}</div>` : ''}
+  <h2>Tryout campuran (${mix.length})</h2>
+  <p class="small muted">Disusun dari bank per sub-kisi: TWK ${m.twk.n}, TIU ${m.tiu.n}, TKP ${m.tkp.n} soal. Didahulukan soal dari sumber dengan skor lengkap; soal buatan Claude hanya dipakai bila kisi itu kekurangan soal.</p>
+  <div class="grid g3">${mix.map(card).join('')}</div>
   <h2>Perkembangan nilai tryout</h2>
   ${chrono.length ? `<div class="card"><table class="t"><thead><tr><th>Tanggal</th><th>Paket</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th></th></tr></thead><tbody>
    ${chrono.map(r => `<tr><td class="small">${fmtDate(r.date)}</td><td>${esc(r.title)}</td>${SUBS.map(s => { const p = r.per[s]; const l = p && lulusText(s, p.s, p.max); return `<td><span class="pill ${l && l.ok ? 'ok' : 'bad'}">${p ? p.s : '-'}</span></td>`; }).join('')}<td><b>${tot(r)}</b></td><td><a class="btn sm ghost" href="#/hasil/${r.id}">Pembahasan</a></td></tr>`).join('')}
@@ -199,7 +207,7 @@ export function viewTryout(root) {
   <div class="note" style="margin-top:12px">Ambang batas: TWK ${m.twk.ambang}, TIU ${m.tiu.ambang}, TKP ${m.tkp.ambang}; ketiganya wajib lolos. Pembagian soal per sub-kisi di tryout sama dengan simulasi (perkiraan, tidak diatur resmi). Bila bank soal diganti, isi paket tryout ikut berubah.</div>`;
   $$('[data-to]', root).forEach(b => b.onclick = () => {
     const t = TO.find(x => x.id === b.dataset.to);
-    go(() => startSession({ title: `Tryout ${t.no}`, kind: 'tryout', ref: t.id, ids: t.ids, mode: 'ujian', limit: m.waktu * 60 }));
+    go(() => startSession({ title: t.asal === 'sumber' ? t.nama : `Tryout ${t.no}`, kind: 'tryout', ref: t.id, ids: t.ids, mode: 'ujian', limit: m.waktu * 60 }));
   });
 }
 
@@ -307,15 +315,15 @@ function download(name, text) {
 export function viewBank(root) {
   const has = !!state.bank;
   const rows = sub => state.kisi[sub].kisi.map(k => { const list = state.byKisi[k.id] || []; const pk = state.paket[k.id] || [];
-    const mat = list.filter(q => q.srcType === 'materi').length;
-    return `<tr><td>${esc(k.nama)}</td><td>${list.length}</td><td>${pk.length}</td><td class="small">${list.length - mat} bank · ${mat} materi</td><td>${list.length >= PAKET_SIZE * 2 ? '<span class="pill ok">cukup</span>' : list.length === 0 ? '<span class="pill bad">perlu dilengkapi</span>' : `<span class="pill warn">kurang ${PAKET_SIZE * 2 - list.length}</span>`}</td></tr>`; }).join('');
+    const mat = list.filter(q => q.srcType === 'materi').length; const cl = list.filter(q => q.buatan).length;
+    return `<tr><td>${esc(k.nama)}${k.tambahan ? ' <span class="pill">tambahan</span>' : ''}</td><td>${list.length}</td><td>${pk.length}</td><td class="small">${list.length - mat - cl} bank · ${mat} materi${cl ? ` · <span class="pill claude">${cl} buatan Claude</span>` : ''}</td><td>${list.length >= PAKET_SIZE * 2 ? '<span class="pill ok">cukup</span>' : list.length === 0 ? '<span class="pill bad">perlu dilengkapi</span>' : `<span class="pill warn">kurang ${PAKET_SIZE * 2 - list.length}</span>`}</td></tr>`; }).join('');
   root.innerHTML = `
   <h1>Bank soal</h1>
   ${has ? `<p class="muted">Sumber data: <b>${state.source === 'impor' ? 'file impor di perangkat ini' : 'file data/bank.json di situs'}</b> · versi ${esc(state.bank.version || '-')} · ${state.items.length} soal.</p>
   <div class="grid">
    ${SUBS.map(sub => `<div class="card"><h3>${SUBNAMA[sub]}</h3><table class="t"><thead><tr><th>Kisi</th><th>Soal</th><th>Paket</th><th>Asal</th><th>Status</th></tr></thead><tbody>${rows(sub)}</tbody></table></div>`).join('')}
   </div>
-  <p class="small muted">Target: minimal ${PAKET_SIZE * 2} soal (2 paket @${PAKET_SIZE}) per kisi. "Bank" = disalin dari bank soal/tryout; "materi" = dari materi belajar. Tidak ada soal karangan; skor/kunci mengikuti sumber, pembahasan yang ditulis ulang diberi keterangan.</p>`
+  <p class="small muted">Target: minimal ${PAKET_SIZE * 2} soal (2 paket @${PAKET_SIZE}) per kisi. "Bank" = diambil dari bank soal/tryout Anda; "materi" = dari materi belajar; <span class="pill claude">buatan Claude</span> = soal latihan tambahan yang ditulis Claude dan selalu diberi label di soal. Kunci/skor soal bersumber mengikuti sumber. Pemilahan kisi soal hasil ekstraksi otomatis dilakukan Claude.</p>`
   : `<div class="card"><h3>Bank soal belum dimuat</h3><p>Aplikasi ini tidak menyertakan soal di situs publik. Muat file <code>bank.json</code> milik Anda sekali di perangkat ini.</p></div>`}
   <h2>Impor atau ganti bank soal</h2>
   <div class="drop"><p>Pilih file <code>bank.json</code> atau <code>bank-bundle.json</code> (berisi gambar).</p><label class="btn teal" for="bankfile">Pilih file</label><input id="bankfile" type="file" accept="application/json" hidden>

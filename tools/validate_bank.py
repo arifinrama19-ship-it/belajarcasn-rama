@@ -30,12 +30,17 @@ for i, q in enumerate(bank.get('items', []), 1):
     elif not (isinstance(q.get('key'), int) and 0 <= q['key'] <= 4): err.append(f'{w}: kunci harus angka 0-4')
     if not q.get('exp'): err.append(f'{w}: pembahasan kosong')
     if not q.get('src'): err.append(f'{w}: sumber (src) kosong')
+    if q.get('srcType') not in ('bank', 'materi', 'claude'): err.append(f"{w}: srcType harus bank, materi, atau claude")
+    if (q.get('srcType') == 'claude') != (q.get('buatan') == 'claude'): err.append(f"{w}: soal buatan Claude wajib srcType 'claude' dan buatan 'claude'")
     st = ' '.join(((q.get('stem') or '') + ' | ' + ' | '.join(q.get('o') or [])).lower().split())
     if st and len(st) > 40 and not q.get('img'):
         if st in stems: err.append(f"{w}: teks soal dan opsi sama dengan {stems[st]} (duplikat?)")
         stems[st] = q['id']
     count[(sub, q.get('kisi'))] += 1
-print(f"{path}: {len(seen)} soal")
+for t in bank.get('tryouts', []):
+    miss = [i for i in t.get('ids', []) if i not in seen]
+    if miss: err.append(f"tryout {t.get('id')}: {len(miss)} id soal tidak ada di items")
+print(f"{path}: {len(seen)} soal, {sum(1 for q in bank['items'] if q.get('buatan'))} buatan Claude, {len(bank.get('tryouts', []))} tryout sumber")
 for (s, k), n in sorted(count.items()): print(f'  {s:4} {k:14} {n}')
 if err:
     print(f'\n{len(err)} masalah:'); [print('  -', e) for e in err]; sys.exit(1)

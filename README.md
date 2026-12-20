@@ -96,32 +96,61 @@ Soal bergambar: unggah gambar ke `data/img/`, lalu isi `"img": "data/img/nama.pn
 - `sub`: `tkp`, `tiu`, atau `twk`. `kisi`: id dari `data/kisi.json`.
 - TKP memakai `sc` (5 angka 1–5, urut A–E). TIU/TWK memakai `key` (0 = A … 4 = E).
 - Soal bergambar boleh tanpa `o`; opsi A–E ada di gambar.
-- `srcType`: `bank` (soal dari bank soal) atau `materi` (dari modul materi).
+- `srcType`: `bank` (dari bank soal), `materi` (dari modul materi), atau `claude` (buatan Claude; wajib juga `"buatan": "claude"`).
+- `tryouts` (opsional di tingkat atas): daftar `{{id, nama, sumber, ids}}` untuk paket tryout tetap.
 
 Menambah soal: tambahkan objek ke `items`, lalu jalankan `python tools/validate_bank.py`. Paket dibentuk otomatis per 10 soal; sisa kurang dari 5 soal hanya dipakai di simulasi.
 
-## Isi bank saat ini (versi 2026.12.20b, 547 soal)
+## Isi bank saat ini (versi 2026.12.20c, 3168 soal)
 
-| TWK | Soal | | TIU | Soal | | TKP | Soal |
-|---|---|---|---|---|---|---|---|
-| Nasionalisme | 31 | | Silogisme | 53 | | Pelayanan publik | 20 |
-| Integritas | 32 | | Penalaran induktif | **0** | | Jejaring kerja | 20 |
-| Bela negara | 35 | | Analitis | 19 | | Sosial budaya | 20 |
-| Empat konsensus kebangsaan | 113 | | Berhitung | 10 | | Adaptasi TIK | 20 |
-| Bahasa Indonesia | 32 | | Deret angka | 26 | | Profesionalisme | 20 |
-| | | | Perbandingan kuantitatif | 12 | | Anti radikalisme | 19 |
-| | | | Soal cerita | 37 | | | |
-| | | | Serial gambar | 21 | | | |
-| | | | Analogi gambar | **5** | | | |
-| | | | Penalaran matriks | **2** | | | |
+**TWK**
 
-Sumber TWK: Tryout 14 Paket SKD CPNS, EBOOK SKD CPNS 2026 (Soal SKD dan Jawaban), dan Bank Soal ASN-CPNS / TO 1 CPNS (rekrutmencpns.id). Soal TWK dipilah ke kisi berdasarkan isinya (pemilahan oleh Claude). Soal "30 HOTS TWK" dan "TWK Sejarah & Bela Negara 90" tidak dimasukkan karena tidak punya sumber asli.
+| Kisi | Soal | Buatan Claude |
+|---|---|---|
+| Nasionalisme | 290 | 50 |
+| Integritas | 76 | 6 |
+| Bela negara | 162 | 48 |
+| Empat konsensus kebangsaan | 615 | 6 |
+| Bahasa Indonesia | 147 | 6 |
 
-**Perlu dilengkapi** dari sumber tepercaya: penalaran induktif, analogi gambar, penalaran matriks, tambahan berhitung, perbandingan, analitis, dan 1 soal anti radikalisme. Aplikasi tidak mengarang soal untuk mengisi kekurangan ini.
+**TIU**
 
-**Soal yang sengaja tidak dimasukkan** karena kunci di sumber salah, meragukan, bertentangan dengan materi, atau teks terpotong: TIU tiu1-22, tiu1-24, tiu1-69, tiu1-71, tiu2-33, tiu2-48, tiu70-44; TKP tkp1-73, tkp2-6, tkp2-35, tkp2-42, dan tkp1-87 (duplikat). Soal buatan AI (perbandingan "Buatan Claude", matriks mx01–mx06) juga tidak dimasukkan.
+| Kisi | Soal | Buatan Claude |
+|---|---|---|
+| Silogisme | 107 | 10 |
+| Penalaran induktif | 200 | 28 |
+| Analitis | 165 | 1 |
+| Berhitung | 112 | 0 |
+| Deret angka | 86 | 0 |
+| Perbandingan kuantitatif | 32 | 18 |
+| Soal cerita | 136 | 12 |
+| Serial gambar | 21 | 0 |
+| Analogi gambar | 5 | 0 |
+| Penalaran matriks | 8 | 6 |
+| Sinonim & antonim | 128 | 26 |
 
-**Pembahasan:** sebagian pembahasan TWK, TKP, dan TIU ditulis ulang oleh Claude karena sumber hanya memberi kunci/skor. Skor dan kunci tetap mengikuti sumber, dan setiap angka skor di pembahasan sudah dicek cocok dengan tabel skor sumber.
+**TKP**
+
+| Kisi | Soal | Buatan Claude |
+|---|---|---|
+| Pelayanan publik | 90 | 31 |
+| Jejaring kerja | 269 | 8 |
+| Sosial budaya | 75 | 0 |
+| Adaptasi TIK | 87 | 8 |
+| Profesionalisme | 310 | 26 |
+| Anti radikalisme | 47 | 22 |
+
+**Asal soal.** Soal diambil dari semua file latihan/tryout di folder pemilik (ebook, tryout, bank soal, latihan TKP Day, soal TIU Atma, simulasi tryout 3–10, dan lainnya). Soal TKP yang hanya punya satu jawaban terbaik di sumber ditandai `kt: 1`: jawaban terbaik bernilai 5, opsi lain diberi skor 1 oleh aplikasi (bukan dari sumber). Kisi tiap soal hasil ekstraksi otomatis dipilah Claude berdasarkan isinya (`kisiBy: "claude"`).
+
+**Soal buatan Claude (312).** Ditandai `srcType: "claude"` dan `buatan: "claude"`, tampil dengan label ungu "Buatan Claude" di soal, pembahasan, paket, dan halaman Bank soal. Isinya: latihan TKP Pelayanan Publik 90, TIU Verbal 90, TWK Sejarah & Bela Negara 90, 30 HOTS TWK, soal perbandingan senilai/berbalik nilai, matriks mx01–mx06, serta soal tambahan (perbandingan kuantitatif dan anti radikalisme). Soal ini dipakai di simulasi/tryout hanya bila soal bersumber di kisi itu tidak cukup.
+
+**Tryout sumber.** `tryouts` di `bank.json` berisi paket asli (Simulasi Tryout 3, 4, 5, 6, 7, 9, 10) dengan urutan soal sesuai sumber. Soal bergambar atau terpotong di sumber tidak ikut, jadi sebagian paket kurang dari 110 soal.
+
+**Belum bisa diambil.** File Al Faiz (LATSOL PW SKD24, 45 file) terkunci kata sandi. File hasil pindai (scan) diproses OCR, tetapi sebagian besar tidak punya kunci jawaban yang terbaca (kunci hanya berupa tanda warna), jadi hanya soal dengan kunci terbaca yang masuk. Soal bergambar di PDF belum diekstrak.
+
+**Soal yang sengaja tidak dimasukkan** karena kunci di sumber salah, meragukan, bertentangan dengan materi, atau teks terpotong: TIU tiu1-22, tiu1-24, tiu1-69, tiu1-71, tiu2-33, tiu2-48, tiu70-44; TKP tkp1-73, tkp2-6, tkp2-35, tkp2-42, dan tkp1-87 (duplikat). Soal hasil ekstraksi yang pembahasannya bertentangan dengan kuncinya juga dibuang.
+
+**Pembahasan:** sebagian pembahasan ditulis ulang oleh Claude karena sumber hanya memberi kunci/skor.
 
 ## Deploy ke GitHub Pages
 

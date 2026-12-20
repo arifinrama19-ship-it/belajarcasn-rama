@@ -55,6 +55,7 @@ h3{font-size:1.05rem;margin:.2em 0 .4em}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .pill{display:inline-block;font-size:.74rem;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--navy);font-weight:600}
 .pill.warn{background:#fff3e0;color:#a75a00}.pill.ok{background:#e6f6ec;color:#16723d}.pill.bad{background:#fdeaea;color:#a12a2a}
+.pill.claude{background:#efe7ff;color:#5b2bb5}
 .note{background:#fff8ea;border:1px solid #f6d9a8;border-radius:10px;padding:10px 12px;font-size:.88rem}
 .info{background:#eaf4ff;border:1px solid #c7defa;border-radius:10px;padding:10px 12px;font-size:.88rem}
 .hl{background:linear-gradient(transparent 55%,#ffe3b8 55%)}

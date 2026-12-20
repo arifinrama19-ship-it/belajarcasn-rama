@@ -58,7 +58,7 @@ function draw(root) {
   const sub = q.sub.toUpperCase();
   root.innerHTML = `
   <div class="qhead row">
-    <div><div class="small muted">${esc(S.title)}</div><b>Soal ${S.cur + 1} dari ${S.ids.length}</b> <span class="pill">${sub}</span></div>
+    <div><div class="small muted">${esc(S.title)}</div><b>Soal ${S.cur + 1} dari ${S.ids.length}</b> <span class="pill">${sub}</span>${q.buatan ? ' <span class="pill claude" title="Soal latihan tambahan yang ditulis Claude, bukan dari bank soal/tryout sumber">Buatan Claude</span>' : ''}</div>
     <span class="sp"></span>
     <span class="timer" id="qtimer" aria-label="${S.limit ? 'Sisa waktu' : 'Waktu berjalan'}">${S.limit ? fmtTime(remaining()) : fmtTime(elapsed())}</span>
   </div>
@@ -130,7 +130,9 @@ export function feedback(q, a) {
   const head = q.sub === 'tkp'
     ? `<b>Skor Anda: ${a === undefined ? 0 : s} dari 5.</b> Jawaban terbaik: ${L(q.sc.indexOf(5))}.`
     : `<b>${a === q.key ? 'Benar (+5).' : a === undefined ? 'Tidak dijawab (0).' : 'Kurang tepat (0).'}</b> Kunci: ${L(q.key)}.`;
-  return `<div class="exp">${head}<br>${esc(q.exp)}<div class="src">Sumber: ${esc(q.src)}${q.srcType === 'materi' ? ' · dari materi belajar' : ''}</div></div>`;
+  const kt = q.sub === 'tkp' && q.kt ? '<div class="small muted" style="margin-top:6px">Catatan: sumber hanya memberi satu jawaban terbaik (skor 5). Opsi lain diberi skor 1 oleh aplikasi, bukan dari sumber.</div>' : '';
+  const tag = q.buatan ? ' · <span class="pill claude">Buatan Claude</span>' : q.srcType === 'materi' ? ' · dari materi belajar' : '';
+  return `<div class="exp">${head}<br>${esc(q.exp)}${kt}<div class="src">Sumber: ${esc(q.src)}${tag}</div></div>`;
 }
 
 async function finish(timeUp) {

@@ -21,6 +21,8 @@ export function validateBank(b) {
     } else if (!Number.isInteger(q.key) || q.key < 0 || q.key > 4) err.push(`${w}: kunci harus 0–4 (A–E).`);
     if (!q.exp) err.push(`${w}: pembahasan kosong.`);
   });
+  if (b.tryouts && !Array.isArray(b.tryouts)) err.push('"tryouts" harus berupa daftar.');
+  (b.tryouts || []).forEach((t, i) => { if (!t.id || !Array.isArray(t.ids)) err.push(`Tryout ke-${i + 1}: perlu id dan ids.`); });
   return err;
 }
 
@@ -59,7 +61,8 @@ function buildPaket() {
   state.paket = {};
   const allKisi = SUBS.flatMap(sub => (state.kisi[sub]?.kisi || []).map(k => k.id));
   for (const k of allKisi) {
-    const list = state.byKisi[k] || [];
+    const all = state.byKisi[k] || [];
+    const list = all.filter(q => !q.buatan).concat(all.filter(q => q.buatan));
     const chunks = [];
     for (let i = 0; i < list.length; i += PAKET_SIZE) chunks.push(list.slice(i, i + PAKET_SIZE));
     const out = [];
@@ -67,7 +70,7 @@ function buildPaket() {
       const full = c.length === PAKET_SIZE;
       // Sisa < 5 soal tidak dijadikan paket (masuk ke simulasi saja), kecuali itu satu-satunya.
       if (!full && c.length < 5 && chunks.length > 1) return;
-      out.push({ id: `${k}-p${i + 1}`, kisi: k, no: i + 1, ids: c.map(q => q.id), lengkap: full });
+      out.push({ id: `${k}-p${i + 1}`, kisi: k, no: i + 1, ids: c.map(q => q.id), lengkap: full, claude: c.filter(q => q.buatan).length });
     });
     state.paket[k] = out;
   }
@@ -103,6 +106,15 @@ export const KOMPOSISI = {
 };
 export const TARGET = { twk: 30, tiu: 35, tkp: 45 };
 
+// Untuk simulasi/tryout dahulukan soal dari sumber dengan skor lengkap; soal buatan Claude atau TKP
+// berkunci tunggal hanya dipakai bila soal lain di kisi itu tidak cukup.
+const pref = q => !q.buatan && !q.kt;
+function poolOf(k, need) {
+  const all = state.byKisi[k] || [];
+  const p = all.filter(pref);
+  return p.length >= need ? p : all;
+}
+
 export function drawSimulasi(parts, seed) {
   const r = rng(seed);
   const ids = []; const kurang = [];
@@ -111,14 +123,15 @@ export function drawSimulasi(parts, seed) {
     const target = TARGET[sub];
     let picked = [];
     for (const k in komp) {
-      const pool = shuffle(state.byKisi[k] || [], r);
+      const pool = shuffle(poolOf(k, komp[k]), r);
       picked.push(...pool.slice(0, komp[k]));
       if (pool.length < komp[k]) kurang.push(`${k} kurang ${komp[k] - pool.length}`);
     }
     // Tutup kekurangan dari sisa soal subtes yang sama agar jumlah resmi tetap terpenuhi.
     if (picked.length < target) {
       const have = new Set(picked.map(q => q.id));
-      const rest = shuffle((state.bySub[sub] || []).filter(q => !have.has(q.id)), r);
+      const restAll = (state.bySub[sub] || []).filter(q => !have.has(q.id));
+      const rest = shuffle(restAll.filter(pref), r).concat(shuffle(restAll.filter(q => !pref(q)), r));
       picked.push(...rest.slice(0, target - picked.length));
     }
     ids.push(...shuffle(picked, r).map(q => q.id));
@@ -134,18 +147,23 @@ export const TRYOUT_COUNT = 5;
 function seedOf(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 export function buildTryouts() {
   const out = []; const used = new Map();
+  // Tryout yang berasal langsung dari paket tryout di sumber (urutan soal sesuai sumber).
+  (state.bank.tryouts || []).forEach((t, i) => {
+    const ids = t.ids.filter(id => state.byId.has(id));
+    if (ids.length) out.push({ id: t.id, no: i + 1, nama: t.nama, sumber: t.sumber, ids, ulang: 0, asal: 'sumber' });
+  });
   for (let t = 0; t < TRYOUT_COUNT; t++) {
     const ids = [];
     for (const sub of SUBS) {
       const komp = KOMPOSISI[sub]; const picked = [];
       for (const k in komp) {
-        const pool = shuffle(state.byKisi[k] || [], rng(seedOf('to-' + k)));
+        const pool = shuffle(poolOf(k, komp[k] * 2), rng(seedOf('to-' + k)));
         if (!pool.length || !komp[k]) continue;
         for (let i = 0; i < Math.min(komp[k], pool.length); i++) picked.push(pool[(t * komp[k] + i) % pool.length]);
       }
       if (picked.length < TARGET[sub]) {
         const have = new Set(picked.map(q => q.id));
-        const rest = shuffle(state.bySub[sub] || [], rng(seedOf('to-rest-' + sub)));
+        const rest = shuffle((state.bySub[sub] || []).filter(pref), rng(seedOf('to-rest-' + sub))).concat(shuffle((state.bySub[sub] || []).filter(q => !pref(q)), rng(seedOf('to-rest2-' + sub))));
         const start = (t * 7) % Math.max(rest.length, 1);
         for (let i = 0; i < rest.length && picked.length < TARGET[sub]; i++) {
           const q = rest[(start + i) % rest.length]; if (!have.has(q.id)) { have.add(q.id); picked.push(q); }
@@ -155,7 +173,7 @@ export function buildTryouts() {
     }
     const ulang = ids.filter(id => used.has(id)).length;
     ids.forEach(id => used.set(id, true));
-    out.push({ id: 'to' + (t + 1), no: t + 1, ids, ulang });
+    out.push({ id: 'to' + (t + 1), no: t + 1, nama: `Tryout campuran ${t + 1}`, ids, ulang, asal: 'campuran' });
   }
   return out;
 }
