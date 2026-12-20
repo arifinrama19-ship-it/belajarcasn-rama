@@ -97,7 +97,7 @@ Soal bergambar: unggah gambar ke `data/img/`, lalu isi `"img": "data/img/nama.pn
 - TKP memakai `sc` (5 angka 1–5, urut A–E). TIU/TWK memakai `key` (0 = A … 4 = E).
 - Soal bergambar boleh tanpa `o`; opsi A–E ada di gambar.
 - `srcType`: `bank` (dari bank soal), `materi` (dari modul materi), atau `claude` (buatan Claude; wajib juga `"buatan": "claude"`).
-- `tryouts` (opsional di tingkat atas): daftar `{{id, nama, sumber, ids}}` untuk paket tryout tetap.
+- `tryouts` (opsional di tingkat atas): daftar `{id, nama, sumber, ids}` untuk paket tryout tetap.
 
 Menambah soal: tambahkan objek ke `items`, lalu jalankan `python tools/validate_bank.py`. Paket dibentuk otomatis per 10 soal; sisa kurang dari 5 soal hanya dipakai di simulasi.
 
