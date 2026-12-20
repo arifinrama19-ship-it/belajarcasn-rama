@@ -55,7 +55,7 @@ export function setBank(bank) {
 
 function buildPaket() {
   state.paket = {};
-  const allKisi = [...state.kisi.tkp.kisi.map(k => k.id), ...state.kisi.tiu.kisi.map(k => k.id)];
+  const allKisi = SUBS.flatMap(sub => (state.kisi[sub]?.kisi || []).map(k => k.id));
   for (const k of allKisi) {
     const list = state.byKisi[k] || [];
     const chunks = [];
@@ -71,13 +71,15 @@ function buildPaket() {
   }
 }
 
+// Urutan subtes sama dengan urutan di CAT BKN: TWK, TIU, TKP.
+export const SUBS = ['twk', 'tiu', 'tkp'];
 export function kisiInfo(id) {
-  return state.kisi.tkp.kisi.find(k => k.id === id) || state.kisi.tiu.kisi.find(k => k.id === id) || null;
+  for (const sub of SUBS) { const k = (state.kisi[sub]?.kisi || []).find(x => x.id === id); if (k) return k; }
+  return null;
 }
 export function subOfKisi(id) {
-  if (state.kisi.tkp.kisi.some(k => k.id === id)) return 'tkp';
-  if (state.kisi.tiu.kisi.some(k => k.id === id)) return 'tiu';
-  return 'twk';
+  for (const sub of SUBS) if ((state.kisi[sub]?.kisi || []).some(k => k.id === id)) return sub;
+  return null;
 }
 export function findPaket(pid) {
   for (const k in state.paket) { const p = state.paket[k].find(x => x.id === pid); if (p) return p; }
@@ -95,15 +97,16 @@ export function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length -
 export const KOMPOSISI = {
   tkp: { pelayanan: 8, jejaring: 8, sosbud: 8, tik: 7, prof: 7, antiradikal: 7 },
   tiu: { silogisme: 5, induktif: 0, analitis: 5, berhitung: 4, deret: 5, perbandingan: 3, cerita: 5, serial: 4, analogi: 2, matriks: 2 },
-  twk: { twk: 30 }
+  twk: { nasionalisme: 6, integritas: 6, belanegara: 6, konsensus: 7, bahasa: 5 }
 };
+export const TARGET = { twk: 30, tiu: 35, tkp: 45 };
 
 export function drawSimulasi(parts, seed) {
   const r = rng(seed);
   const ids = []; const kurang = [];
   for (const sub of parts) {
     const komp = KOMPOSISI[sub];
-    const target = sub === 'tkp' ? 45 : sub === 'tiu' ? 35 : 30;
+    const target = TARGET[sub];
     let picked = [];
     for (const k in komp) {
       const pool = shuffle(state.byKisi[k] || [], r);
@@ -119,4 +122,38 @@ export function drawSimulasi(parts, seed) {
     ids.push(...shuffle(picked, r).map(q => q.id));
   }
   return { ids, kurang };
+}
+
+// ------- Tryout: paket tetap 110 soal -------
+// Berbeda dari simulasi (acak tiap kali), soal tiap paket tryout selalu sama selama bank tidak berubah,
+// sehingga nilai bisa dibandingkan dari percobaan ke percobaan. Soal dibagi bergilir per sub-kisi
+// supaya paket yang berbeda sebisa mungkin memakai soal berbeda.
+export const TRYOUT_COUNT = 5;
+function seedOf(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+export function buildTryouts() {
+  const out = []; const used = new Map();
+  for (let t = 0; t < TRYOUT_COUNT; t++) {
+    const ids = [];
+    for (const sub of SUBS) {
+      const komp = KOMPOSISI[sub]; const picked = [];
+      for (const k in komp) {
+        const pool = shuffle(state.byKisi[k] || [], rng(seedOf('to-' + k)));
+        if (!pool.length || !komp[k]) continue;
+        for (let i = 0; i < Math.min(komp[k], pool.length); i++) picked.push(pool[(t * komp[k] + i) % pool.length]);
+      }
+      if (picked.length < TARGET[sub]) {
+        const have = new Set(picked.map(q => q.id));
+        const rest = shuffle(state.bySub[sub] || [], rng(seedOf('to-rest-' + sub)));
+        const start = (t * 7) % Math.max(rest.length, 1);
+        for (let i = 0; i < rest.length && picked.length < TARGET[sub]; i++) {
+          const q = rest[(start + i) % rest.length]; if (!have.has(q.id)) { have.add(q.id); picked.push(q); }
+        }
+      }
+      ids.push(...shuffle(picked, rng(seedOf('to' + t + sub))).map(q => q.id));
+    }
+    const ulang = ids.filter(id => used.has(id)).length;
+    ids.forEach(id => used.set(id, true));
+    out.push({ id: 'to' + (t + 1), no: t + 1, ids, ulang });
+  }
+  return out;
 }

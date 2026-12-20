@@ -1,7 +1,7 @@
 // Titik masuk: memuat data lalu menjalankan router berbasis hash (cocok untuk GitHub Pages).
 import { loadAll, state } from './data.js';
 import { renderQuiz, stopTimer, hasSession } from './quiz.js';
-import { viewHome, viewIndex, viewKisi, viewSimulasi, viewHasil, viewRiwayat, viewBank, viewNoBank, viewNotFound } from './views.js';
+import { viewHome, viewIndex, viewKisi, viewSimulasi, viewTryout, viewHasil, viewRiwayat, viewBank, viewNoBank, viewNotFound } from './views.js';
 import { $, $$, toast } from './ui.js';
 
 const root = $('#main');
@@ -15,13 +15,14 @@ function route() {
   stopTimer();
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
   const [p0, p1] = parts;
-  const needBank = ['kerjakan', 'simulasi', 'hasil'].includes(p0);
+  const needBank = ['kerjakan', 'simulasi', 'tryout', 'hasil'].includes(p0);
   window.scrollTo(0, 0);
   if (!state.bank && (needBank || !p0)) { setNav(p0 === 'bank' ? 'bank' : 'home'); return viewNoBank(root); }
   switch (p0) {
     case undefined: setNav('home'); return viewHome(root);
-    case 'tkp': case 'tiu': setNav(p0); return p1 ? viewKisi(root, p0, p1) : viewIndex(root, p0);
+    case 'twk': case 'tkp': case 'tiu': setNav(p0); return p1 ? viewKisi(root, p0, p1) : viewIndex(root, p0);
     case 'simulasi': setNav('simulasi'); return viewSimulasi(root);
+    case 'tryout': setNav('tryout'); return viewTryout(root);
     case 'kerjakan': setNav(''); if (!hasSession()) { location.hash = '#/'; return; } return renderQuiz(root);
     case 'hasil': setNav('riwayat'); return viewHasil(root, p1);
     case 'riwayat': setNav('riwayat'); return viewRiwayat(root);

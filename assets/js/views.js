@@ -1,5 +1,5 @@
 // Halaman-halaman aplikasi.
-import { state, kisiInfo, subOfKisi, findPaket, drawSimulasi, KOMPOSISI, PAKET_SIZE, setBank, validateBank } from './data.js';
+import { state, kisiInfo, subOfKisi, findPaket, drawSimulasi, KOMPOSISI, PAKET_SIZE, setBank, validateBank, SUBS, buildTryouts, TRYOUT_COUNT } from './data.js';
 import { history, session, idbSet, idbDel } from './store.js';
 import { startSession, hasSession, discardSession, scoreOf, feedback, imgSrc, SEC_PER_Q } from './quiz.js';
 import { esc, $, $$, L, fmtTime, fmtDate, pct, modal, toast, mascot, bar } from './ui.js';
@@ -38,15 +38,16 @@ function lulusText(sub, s, max) {
 // ------- Beranda / dashboard -------
 export function viewHome(root) {
   const H = history.all(); const st = kisiStats(); const v = visited();
-  const doneTkp = H.some(r => r.kind === 'paket' && subOfKisi(r.ref.split('-p')[0]) === 'tkp');
-  const doneTiu = H.some(r => r.kind === 'paket' && subOfKisi(r.ref.split('-p')[0]) === 'tiu');
-  const steps = [
-    ['Daftar materi dan kisi-kisi TKP', '#/tkp', v.tkp], ['Pendalaman tiap kisi TKP', '#/tkp', state.kisi.tkp.kisi.some(k => v['k-' + k.id])],
-    ['Latihan soal TKP dan pembahasan', '#/tkp', doneTkp], ['Daftar materi dan kisi-kisi TIU', '#/tiu', v.tiu],
-    ['Pendalaman tiap kisi TIU', '#/tiu', state.kisi.tiu.kisi.some(k => v['k-' + k.id])], ['Latihan soal TIU dan pembahasan', '#/tiu', doneTiu],
-    ['Simulasi sesuai komposisi resmi SKD', '#/simulasi', H.some(r => r.kind === 'simulasi')], ['Evaluasi hasil dan pembahasan jawaban', '#/riwayat', v.hasil]];
+  const done = sub => H.some(r => r.kind === 'paket' && subOfKisi(r.ref.split('-p')[0]) === sub);
+  const steps = SUBS.flatMap(sub => [
+    [`Daftar materi dan kisi-kisi ${SUBNAMA[sub]}`, `#/${sub}`, v[sub]],
+    [`Pendalaman tiap kisi ${SUBNAMA[sub]}`, `#/${sub}`, state.kisi[sub].kisi.some(k => v['k-' + k.id])],
+    [`Latihan soal ${SUBNAMA[sub]} dan pembahasan`, `#/${sub}`, done(sub)]]).concat([
+    ['Simulasi acak sesuai komposisi resmi', '#/simulasi', H.some(r => r.kind === 'simulasi')],
+    ['Tryout paket tetap 110 soal', '#/tryout', H.some(r => r.kind === 'tryout')],
+    ['Evaluasi hasil dan pembahasan jawaban', '#/riwayat', v.hasil]]);
   const nDone = steps.filter(s => s[2]).length;
-  const lastSim = H.find(r => r.kind === 'simulasi');
+  const lastSim = H.find(r => (r.kind === 'simulasi' && r.ref === 'full') || r.kind === 'tryout');
   const cont = hasSession() ? session.get() : null;
   const tiles = (sub) => state.kisi[sub].kisi.map(k => {
     const x = st[k.id]; const p = x ? pct(x.s, x.max) : 0;
@@ -56,26 +57,25 @@ export function viewHome(root) {
   <section class="hero">
     <div>
       <span class="tag">MODUL BELAJAR CPNS · SKD</span>
-      <h1>TKP dan TIU, per kisi-kisi resmi</h1>
-      <p>Materi, latihan per kisi dengan pembahasan, lalu simulasi ${state.kisi.meta.skd.twk.n + state.kisi.meta.skd.tiu.n + state.kisi.meta.skd.tkp.n} soal / ${state.kisi.meta.skd.waktu} menit sesuai ${esc(state.kisi.meta.aturan.split(' (')[0])}.</p>
+      <h1>TWK, TIU, dan TKP per kisi-kisi resmi</h1>
+      <p>Materi, latihan per kisi dengan pembahasan, lalu tryout dan simulasi ${state.kisi.meta.skd.twk.n + state.kisi.meta.skd.tiu.n + state.kisi.meta.skd.tkp.n} soal / ${state.kisi.meta.skd.waktu} menit sesuai ${esc(state.kisi.meta.aturan.split(' (')[0])}.</p>
       <div class="row" style="margin-top:10px">
-        ${cont ? `<a class="btn orange" href="#/kerjakan">Lanjutkan: ${esc(cont.title)}</a>` : `<a class="btn orange" href="#/tkp">Mulai belajar</a>`}
-        <a class="btn line" href="#/simulasi">Simulasi SKD</a>
+        ${cont ? `<a class="btn orange" href="#/kerjakan">Lanjutkan: ${esc(cont.title)}</a>` : `<a class="btn orange" href="#/twk">Mulai belajar</a>`}
+        <a class="btn line" href="#/tryout">Tryout SKD</a>
       </div>
     </div>
     ${mascot}
   </section>
   <div class="grid g4" style="margin-top:14px">
-    <div class="card stat"><span class="muted small">Alur belajar</span><b>${nDone}/8</b>${bar(nDone / 8 * 100)}</div>
+    <div class="card stat"><span class="muted small">Alur belajar</span><b>${nDone}/${steps.length}</b>${bar(nDone / steps.length * 100)}</div>
     <div class="card stat"><span class="muted small">Latihan selesai</span><b>${H.length}</b><span class="small muted">${H.reduce((a, r) => a + r.ids.length, 0)} soal dikerjakan</span></div>
-    <div class="card stat"><span class="muted small">Simulasi terakhir</span><b>${lastSim ? Object.values(lastSim.per).reduce((a, p) => a + p.s, 0) : '–'}</b><span class="small muted">${lastSim ? fmtDate(lastSim.date) : 'belum ada'}</span></div>
-    <div class="card stat"><span class="muted small">Bank soal</span><b>${state.items.length}</b><span class="small muted">TKP ${(state.bySub.tkp || []).length} · TIU ${(state.bySub.tiu || []).length} · TWK ${(state.bySub.twk || []).length}</span></div>
+    <div class="card stat"><span class="muted small">Tryout/simulasi lengkap terakhir</span><b>${lastSim ? Object.values(lastSim.per).reduce((a, p) => a + p.s, 0) : '–'}</b><span class="small muted">${lastSim ? fmtDate(lastSim.date) : 'belum ada'}</span></div>
+    <div class="card stat"><span class="muted small">Bank soal</span><b>${state.items.length}</b><span class="small muted">TWK ${(state.bySub.twk || []).length} · TIU ${(state.bySub.tiu || []).length} · TKP ${(state.bySub.tkp || []).length}</span></div>
   </div>
   <h2>Alur belajar</h2>
   <div class="steps">${steps.map((s, i) => `<a class="card step ${s[2] ? 'done' : ''}" href="${s[1]}"><span class="n">${s[2] ? '✓' : i + 1}</span><span>${esc(s[0])}</span></a>`).join('')}</div>
-  <div class="grid g2" style="margin-top:6px">
-    <div><h2>Progres TKP per aspek</h2><div class="card grid">${tiles('tkp')}</div></div>
-    <div><h2>Progres TIU per kisi</h2><div class="card grid">${tiles('tiu')}</div></div>
+  <div class="grid g3" style="margin-top:6px">
+    ${SUBS.map(sub => `<div><h2>Progres ${SUBNAMA[sub]}</h2><div class="card grid">${tiles(sub)}</div></div>`).join('')}
   </div>
   <p class="small muted">Persentase = rata-rata skor semua latihan di kisi itu. Hijau ≥ 74% (setara ambang TKP 166/225).</p>`;
 }
@@ -141,25 +141,28 @@ async function go(fn) {
   fn();
 }
 
+function komposisiRows() {
+  return SUBS.map(sub => `<tr><td>${SUBNAMA[sub]} (${state.kisi.meta.skd[sub].n})</td><td>${Object.entries(KOMPOSISI[sub]).filter(([, v]) => v).map(([k, v]) => `${esc(kisiInfo(k)?.nama || k)} ${v}`).join(', ')}${sub === 'tiu' ? '. Penalaran induktif belum ada di bank.' : ''}</td></tr>`).join('');
+}
+
 // ------- Simulasi -------
 export function viewSimulasi(root) {
   const m = state.kisi.meta.skd;
   const opsi = [
     { id: 'full', nama: 'Simulasi SKD lengkap', parts: ['twk', 'tiu', 'tkp'], n: m.twk.n + m.tiu.n + m.tkp.n, menit: m.waktu },
+    { id: 'twk', nama: 'Simulasi TWK', parts: ['twk'], n: m.twk.n, menit: Math.round(m.twk.n * SEC_PER_Q / 60) },
     { id: 'tiu', nama: 'Simulasi TIU', parts: ['tiu'], n: m.tiu.n, menit: Math.round(m.tiu.n * SEC_PER_Q / 60) },
     { id: 'tkp', nama: 'Simulasi TKP', parts: ['tkp'], n: m.tkp.n, menit: Math.round(m.tkp.n * SEC_PER_Q / 60) }];
   root.innerHTML = `
   <h1>Simulasi ujian</h1>
-  <p class="muted">Jumlah soal dan waktu mengikuti ${esc(state.kisi.meta.aturan)}: TWK ${m.twk.n}, TIU ${m.tiu.n}, TKP ${m.tkp.n} soal dalam ${m.waktu} menit. Soal diacak dari bank setiap kali mulai.</p>
-  <div class="grid g3">${opsi.map(o => `<div class="card"><h3>${o.nama}</h3><p class="small">${o.n} soal · ${o.menit} menit${o.id !== 'full' ? ' (proporsional)' : ''}</p>
+  <p class="muted">Jumlah soal dan waktu mengikuti ${esc(state.kisi.meta.aturan)}: TWK ${m.twk.n}, TIU ${m.tiu.n}, TKP ${m.tkp.n} soal dalam ${m.waktu} menit. Soal diacak dari bank setiap kali mulai. Untuk soal yang tetap dan bisa dibandingkan antarpercobaan, pakai <a href="#/tryout">Tryout</a>.</p>
+  <div class="grid g4">${opsi.map(o => `<div class="card"><h3>${o.nama}</h3><p class="small">${o.n} soal · ${o.menit} menit${o.id !== 'full' ? ' (proporsional)' : ''}</p>
      <p class="small muted">${o.parts.map(p => `${SUBNAMA[p]} ambang ${m[p].ambang}/${m[p].maks}`).join(' · ')}</p>
      <button class="btn teal" data-sim="${o.id}">Mulai</button></div>`).join('')}</div>
   <div class="card" style="margin-top:14px"><h3>Komposisi per sub-kisi</h3>
    <p class="small">${esc(state.kisi.meta.catatan)}</p>
    <table class="t"><thead><tr><th>Subtes</th><th>Pembagian di simulasi</th></tr></thead><tbody>
-   <tr><td>TKP (45)</td><td>${Object.entries(KOMPOSISI.tkp).map(([k, v]) => `${esc(kisiInfo(k).nama)} ${v}`).join(', ')}</td></tr>
-   <tr><td>TIU (35)</td><td>${Object.entries(KOMPOSISI.tiu).filter(([, v]) => v).map(([k, v]) => `${esc(kisiInfo(k).nama)} ${v}`).join(', ')}. Penalaran induktif belum ada di bank.</td></tr>
-   <tr><td>TWK (30)</td><td>Diambil acak dari ${(state.bySub.twk || []).length} soal TWK di bank (TWK tidak didalami di modul ini).</td></tr></tbody></table>
+   ${komposisiRows()}</tbody></table>
    <p class="small muted">Jika satu sub-kisi kekurangan soal, kekurangannya diisi dari sub-kisi lain di subtes yang sama supaya total tetap sesuai aturan.</p></div>
   <div class="note" style="margin-top:12px">Saran: kerjakan dalam satu duduk tanpa jeda. Timer berhenti bila halaman ditutup, jadi jangan tutup halaman di tengah simulasi.</div>`;
   $$('[data-sim]', root).forEach(b => b.onclick = () => {
@@ -171,12 +174,53 @@ export function viewSimulasi(root) {
   });
 }
 
+
+// ------- Tryout (paket tetap) -------
+export function viewTryout(root) {
+  const m = state.kisi.meta.skd; const TO = buildTryouts();
+  const H = history.all().filter(r => r.kind === 'tryout');
+  const tot = r => Object.values(r.per).reduce((a, p) => a + p.s, 0);
+  const lolos = r => SUBS.every(s => r.per[s] && lulusText(s, r.per[s].s, r.per[s].max).ok);
+  const chrono = H.slice().reverse();
+  root.innerHTML = `
+  <h1>Tryout SKD</h1>
+  <p class="muted">${TRYOUT_COUNT} paket tryout, masing-masing ${m.twk.n + m.tiu.n + m.tkp.n} soal (TWK ${m.twk.n}, TIU ${m.tiu.n}, TKP ${m.tkp.n}) dalam ${m.waktu} menit, urutan TWK → TIU → TKP seperti CAT BKN. Berbeda dari simulasi, soal tiap paket <b>selalu sama</b>, jadi nilai bisa dibandingkan saat diulang.</p>
+  <div class="grid g3">${TO.map(t => { const att = H.filter(r => r.ref === t.id); const best = att.length ? Math.max(...att.map(tot)) : null; const last = att[0];
+    return `<div class="card">
+      <div class="row"><h3 style="margin:0">Tryout ${t.no}</h3><span class="sp"></span>${last ? `<span class="pill ${lolos(last) ? 'ok' : 'bad'}">${lolos(last) ? 'lolos ambang' : 'belum lolos'}</span>` : '<span class="pill">belum</span>'}</div>
+      <p class="small">${t.ids.length} soal · ${m.waktu} menit</p>
+      <p class="small muted">${att.length ? `${att.length}× dikerjakan · terakhir ${tot(last)} · terbaik ${best}` : 'Belum pernah dikerjakan'}${t.ulang ? ` · ${t.ulang} soal juga ada di tryout sebelumnya` : ''}</p>
+      <div class="row"><button class="btn teal sm" data-to="${t.id}">${att.length ? 'Ulangi' : 'Mulai'}</button>${last ? `<a class="btn ghost sm" href="#/hasil/${last.id}">Hasil terakhir</a>` : ''}</div>
+    </div>`; }).join('')}</div>
+  <h2>Perkembangan nilai tryout</h2>
+  ${chrono.length ? `<div class="card"><table class="t"><thead><tr><th>Tanggal</th><th>Paket</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th></th></tr></thead><tbody>
+   ${chrono.map(r => `<tr><td class="small">${fmtDate(r.date)}</td><td>${esc(r.title)}</td>${SUBS.map(s => { const p = r.per[s]; const l = p && lulusText(s, p.s, p.max); return `<td><span class="pill ${l && l.ok ? 'ok' : 'bad'}">${p ? p.s : '-'}</span></td>`; }).join('')}<td><b>${tot(r)}</b></td><td><a class="btn sm ghost" href="#/hasil/${r.id}">Pembahasan</a></td></tr>`).join('')}
+  </tbody></table>${trend(chrono.map(tot))}</div>` : '<p class="muted">Belum ada tryout. Nilai tiap percobaan akan muncul di sini.</p>'}
+  <div class="note" style="margin-top:12px">Ambang batas: TWK ${m.twk.ambang}, TIU ${m.tiu.ambang}, TKP ${m.tkp.ambang}; ketiganya wajib lolos. Pembagian soal per sub-kisi di tryout sama dengan simulasi (perkiraan, tidak diatur resmi). Bila bank soal diganti, isi paket tryout ikut berubah.</div>`;
+  $$('[data-to]', root).forEach(b => b.onclick = () => {
+    const t = TO.find(x => x.id === b.dataset.to);
+    go(() => startSession({ title: `Tryout ${t.no}`, kind: 'tryout', ref: t.id, ids: t.ids, mode: 'ujian', limit: m.waktu * 60 }));
+  });
+}
+
+// Grafik garis kecil (SVG) untuk total nilai tryout.
+function trend(vals) {
+  if (vals.length < 2) return '';
+  const W = 600, Hh = 140, P = 24, max = 550;
+  const x = i => P + i * (W - 2 * P) / (vals.length - 1); const y = v => Hh - P - v / max * (Hh - 2 * P);
+  const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${Hh}" class="trend" role="img" aria-label="Grafik total nilai tryout">
+   <line x1="${P}" x2="${W - P}" y1="${y(311)}" y2="${y(311)}" stroke="#f28c28" stroke-dasharray="4 4"/><text x="${W - P}" y="${y(311) - 4}" text-anchor="end" font-size="11" fill="#b45f0e">311 (jumlah ambang)</text>
+   <polyline points="${pts}" fill="none" stroke="#13979a" stroke-width="3"/>
+   ${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#1d3a6b"/><text x="${x(i)}" y="${y(v) - 8}" text-anchor="middle" font-size="11">${v}</text>`).join('')}</svg>`;
+}
+
 // ------- Hasil + pembahasan -------
 export function viewHasil(root, id) {
   const r = history.get(id); if (!r) return viewNotFound(root);
   markVisited('hasil');
   const subs = Object.keys(r.per);
-  const isFull = r.kind === 'simulasi' && r.ref === 'full';
+  const isFull = (r.kind === 'simulasi' && r.ref === 'full') || r.kind === 'tryout';
   const total = subs.reduce((a, s) => a + r.per[s].s, 0);
   const allOk = subs.every(s => lulusText(s, r.per[s].s, r.per[s].max).ok);
   const filters = [['all', 'Semua'], ['wrong', 'Salah / skor < 5'], ['flag', 'Ragu-ragu'], ['empty', 'Kosong']];
@@ -198,7 +242,7 @@ export function viewHasil(root, id) {
   <h2>Pembahasan jawaban</h2>
   <div class="tabs" role="tablist">${filters.map(([v, t], i) => `<button data-f="${v}" class="${i ? '' : 'on'}" role="tab">${t}</button>`).join('')}</div>
   <div id="rev"></div>
-  <div class="row" style="margin-top:14px"><a class="btn" href="#/">Beranda</a>${r.kind === 'paket' ? `<button class="btn teal" id="again">Ulangi paket ini</button>` : `<a class="btn teal" href="#/simulasi">Simulasi lagi</a>`}</div>`;
+  <div class="row" style="margin-top:14px"><a class="btn" href="#/">Beranda</a>${r.kind === 'paket' ? `<button class="btn teal" id="again">Ulangi paket ini</button>` : r.kind === 'tryout' ? `<a class="btn teal" href="#/tryout">Ke daftar tryout</a>` : `<a class="btn teal" href="#/simulasi">Simulasi lagi</a>`}</div>`;
   const rev = $('#rev', root);
   const show = f => {
     const rows = r.ids.map((qid, i) => ({ q: state.byId.get(qid), i, a: r.ans[i] })).filter(x => x.q).filter(x => {
@@ -268,9 +312,8 @@ export function viewBank(root) {
   root.innerHTML = `
   <h1>Bank soal</h1>
   ${has ? `<p class="muted">Sumber data: <b>${state.source === 'impor' ? 'file impor di perangkat ini' : 'file data/bank.json di situs'}</b> · versi ${esc(state.bank.version || '-')} · ${state.items.length} soal.</p>
-  <div class="grid g2">
-   <div class="card"><h3>TKP</h3><table class="t"><thead><tr><th>Aspek</th><th>Soal</th><th>Paket</th><th>Asal</th><th>Status</th></tr></thead><tbody>${rows('tkp')}</tbody></table></div>
-   <div class="card"><h3>TIU</h3><table class="t"><thead><tr><th>Kisi</th><th>Soal</th><th>Paket</th><th>Asal</th><th>Status</th></tr></thead><tbody>${rows('tiu')}</tbody></table></div>
+  <div class="grid">
+   ${SUBS.map(sub => `<div class="card"><h3>${SUBNAMA[sub]}</h3><table class="t"><thead><tr><th>Kisi</th><th>Soal</th><th>Paket</th><th>Asal</th><th>Status</th></tr></thead><tbody>${rows(sub)}</tbody></table></div>`).join('')}
   </div>
   <p class="small muted">Target: minimal ${PAKET_SIZE * 2} soal (2 paket @${PAKET_SIZE}) per kisi. "Bank" = disalin dari bank soal/tryout; "materi" = dari materi belajar. Tidak ada soal karangan; skor/kunci mengikuti sumber, pembahasan yang ditulis ulang diberi keterangan.</p>`
   : `<div class="card"><h3>Bank soal belum dimuat</h3><p>Aplikasi ini tidak menyertakan soal di situs publik. Muat file <code>bank.json</code> milik Anda sekali di perangkat ini.</p></div>`}

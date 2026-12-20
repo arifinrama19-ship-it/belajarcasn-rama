@@ -1,6 +1,6 @@
-# Belajar SKD: bank soal dan platform latihan TKP & TIU
+# Belajar SKD: bank soal dan platform latihan TWK, TIU & TKP
 
-Aplikasi web statis untuk belajar SKD CPNS: materi per kisi-kisi resmi, paket latihan per kisi dengan pembahasan, simulasi sesuai komposisi resmi, evaluasi hasil, dan riwayat. Tidak perlu server atau database: cukup HTML, CSS, dan JavaScript, jadi bisa dipasang di GitHub Pages.
+Aplikasi web statis untuk belajar SKD CPNS: materi per kisi-kisi resmi untuk TWK, TIU, dan TKP, paket latihan per kisi dengan pembahasan, tryout paket tetap, simulasi acak sesuai komposisi resmi, evaluasi hasil, dan riwayat. Tidak perlu server atau database: cukup HTML, CSS, dan JavaScript, jadi bisa dipasang di GitHub Pages.
 
 ## Aturan ujian yang dipakai
 
@@ -12,17 +12,18 @@ Sumber: **Keputusan MenPANRB No. 674 Tahun 2026** (ditetapkan 20 November 2026),
 | TIU | 35 | benar 5, salah/kosong 0 | 175 | 80 |
 | TKP | 45 | tiap opsi 1–5, kosong 0 | 225 | 166 |
 
-Total 110 soal dalam 100 menit. Kisi-kisi TIU (verbal: silogisme, penalaran induktif, analitis; numerik: berhitung, deret angka, perbandingan kuantitatif, soal cerita; figural: serial, analogi, penalaran matriks) dan 6 aspek TKP (pelayanan publik, jejaring kerja, sosial budaya, teknologi informasi dan komunikasi, profesionalisme, anti radikalisme) mengikuti lampiran Kepmen tersebut.
+Total 110 soal dalam 100 menit. Kisi-kisi TWK (nasionalisme, integritas, bela negara, empat konsensus kebangsaan, Bahasa Indonesia), kisi-kisi TIU (verbal: silogisme, penalaran induktif, analitis; numerik: berhitung, deret angka, perbandingan kuantitatif, soal cerita; figural: serial, analogi, penalaran matriks) dan 6 aspek TKP (pelayanan publik, jejaring kerja, sosial budaya, teknologi informasi dan komunikasi, profesionalisme, anti radikalisme) mengikuti lampiran Kepmen tersebut.
 
 Kepmen **tidak** mengatur jumlah soal per sub-kisi. Pembagian di simulasi (lihat `KOMPOSISI` di `assets/js/data.js`) adalah perkiraan dan ditandai begitu di aplikasi.
 
 ## Fitur
 
 - Beranda: dashboard progres, alur belajar 8 langkah, progres per kisi, tombol lanjutkan sesi.
-- TKP dan TIU: daftar kisi, halaman pendalaman (tujuan resmi, materi inti, strategi), paket latihan 10 soal per kisi.
+- TWK, TIU, dan TKP: daftar kisi, halaman pendalaman (tujuan resmi, materi inti, strategi), paket latihan 10 soal per kisi.
 - Mode **Latihan** (pembahasan langsung setelah menjawab) dan **Mode ujian** (timer ±54,5 detik per soal, pembahasan di akhir).
 - Navigasi nomor soal, tanda ragu-ragu, hapus jawaban, sesi tersimpan otomatis (bisa dilanjutkan setelah halaman ditutup).
-- Simulasi: SKD lengkap 110 soal / 100 menit, TIU 35, TKP 45.
+- Tryout: 5 paket tetap 110 soal / 100 menit (urutan TWK → TIU → TKP). Soal tiap paket selalu sama selama bank tidak berubah, jadi nilai bisa dibandingkan; ada tabel dan grafik perkembangan nilai.
+- Simulasi: soal acak setiap kali, SKD lengkap 110 soal / 100 menit, atau TWK 30, TIU 35, TKP 45 saja.
 - Hasil: skor per subtes vs ambang, total SKD, evaluasi per kisi (terlemah di atas), pembahasan dengan filter salah / ragu / kosong, alasan tiap opsi.
 - Riwayat: daftar semua latihan, ekspor/impor JSON, hapus.
 - Bank soal: jumlah per kisi dan status kelengkapan, impor bank dari file.
@@ -93,28 +94,28 @@ Jika repo dibuat **privat** dan hosting-nya bisa dari repo privat (misalnya Netl
 
 Menambah soal: tambahkan objek ke `items`, lalu jalankan `python tools/validate_bank.py`. Paket dibentuk otomatis per 10 soal; sisa kurang dari 5 soal hanya dipakai di simulasi.
 
-## Isi bank saat ini (versi 2026.12.20)
+## Isi bank saat ini (versi 2026.12.20b, 547 soal)
 
-| TKP | Soal | | TIU | Soal |
-|---|---|---|---|---|
-| Pelayanan publik | 20 | | Silogisme | 53 |
-| Jejaring kerja | 20 | | Penalaran induktif | **0 (perlu dilengkapi)** |
-| Sosial budaya | 20 | | Analitis | 19 |
-| Adaptasi TIK | 20 | | Berhitung | 10 |
-| Profesionalisme | 20 | | Deret angka | 26 |
-| Anti radikalisme | 19 (kurang 1) | | Perbandingan kuantitatif | 12 |
-| | | | Soal cerita | 37 |
-| | | | Serial gambar | 21 |
-| | | | Analogi gambar | **5 (perlu dilengkapi)** |
-| | | | Penalaran matriks | **2 (perlu dilengkapi)** |
+| TWK | Soal | | TIU | Soal | | TKP | Soal |
+|---|---|---|---|---|---|---|---|
+| Nasionalisme | 31 | | Silogisme | 53 | | Pelayanan publik | 20 |
+| Integritas | 32 | | Penalaran induktif | **0** | | Jejaring kerja | 20 |
+| Bela negara | 35 | | Analitis | 19 | | Sosial budaya | 20 |
+| Empat konsensus kebangsaan | 113 | | Berhitung | 10 | | Adaptasi TIK | 20 |
+| Bahasa Indonesia | 32 | | Deret angka | 26 | | Profesionalisme | 20 |
+| | | | Perbandingan kuantitatif | 12 | | Anti radikalisme | 19 |
+| | | | Soal cerita | 37 | | | |
+| | | | Serial gambar | 21 | | | |
+| | | | Analogi gambar | **5** | | | |
+| | | | Penalaran matriks | **2** | | | |
 
-TWK: 90 soal, hanya untuk simulasi (TWK tidak didalami di modul ini).
+Sumber TWK: Tryout 14 Paket SKD CPNS, EBOOK SKD CPNS 2026 (Soal SKD dan Jawaban), dan Bank Soal ASN-CPNS / TO 1 CPNS (rekrutmencpns.id). Soal TWK dipilah ke kisi berdasarkan isinya (pemilahan oleh Claude). Soal "30 HOTS TWK" dan "TWK Sejarah & Bela Negara 90" tidak dimasukkan karena tidak punya sumber asli.
 
 **Perlu dilengkapi** dari sumber tepercaya: penalaran induktif, analogi gambar, penalaran matriks, tambahan berhitung, perbandingan, analitis, dan 1 soal anti radikalisme. Aplikasi tidak mengarang soal untuk mengisi kekurangan ini.
 
 **Soal yang sengaja tidak dimasukkan** karena kunci di sumber salah, meragukan, bertentangan dengan materi, atau teks terpotong: TIU tiu1-22, tiu1-24, tiu1-69, tiu1-71, tiu2-33, tiu2-48, tiu70-44; TKP tkp1-73, tkp2-6, tkp2-35, tkp2-42, dan tkp1-87 (duplikat). Soal buatan AI (perbandingan "Buatan Claude", matriks mx01–mx06) juga tidak dimasukkan.
 
-**Pembahasan:** sebagian pembahasan TKP dan TIU ditulis ulang oleh Claude karena sumber hanya memberi kunci/skor. Skor dan kunci tetap mengikuti sumber, dan setiap angka skor di pembahasan sudah dicek cocok dengan tabel skor sumber.
+**Pembahasan:** sebagian pembahasan TWK, TKP, dan TIU ditulis ulang oleh Claude karena sumber hanya memberi kunci/skor. Skor dan kunci tetap mengikuti sumber, dan setiap angka skor di pembahasan sudah dicek cocok dengan tabel skor sumber.
 
 ## Deploy ke GitHub Pages
 

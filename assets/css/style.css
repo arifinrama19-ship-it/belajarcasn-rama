@@ -140,3 +140,5 @@ table.t th{color:var(--muted);font-weight:600;font-size:.8rem}
 .drop{border:2px dashed #b8c6dc;border-radius:14px;padding:22px;text-align:center;background:#fff}
 @media print{.topbar,.foot,.qnav,.nums{display:none}}
 html{scroll-padding-top:140px}
+.trend{width:100%;height:auto;max-height:190px;margin-top:12px}
+.card:has(>table.t){overflow-x:auto}

@@ -8,7 +8,7 @@ import json, os, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'bank.json')
 kisi = json.load(open(os.path.join(ROOT, 'data', 'kisi.json'), encoding='utf-8'))
-valid_kisi = {'tkp': {k['id'] for k in kisi['tkp']['kisi']}, 'tiu': {k['id'] for k in kisi['tiu']['kisi']}}
+valid_kisi = {sub: {k['id'] for k in kisi[sub]['kisi']} for sub in ('twk', 'tiu', 'tkp') if sub in kisi}
 bank = json.load(open(path, encoding='utf-8'))
 err, seen, stems = [], set(), {}
 count = collections.Counter()
