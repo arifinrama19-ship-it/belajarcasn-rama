@@ -101,7 +101,7 @@ Soal bergambar: unggah gambar ke `data/img/`, lalu isi `"img": "data/img/nama.pn
 
 Menambah soal: tambahkan objek ke `items`, lalu jalankan `python tools/validate_bank.py`. Paket dibentuk otomatis per 10 soal; sisa kurang dari 5 soal hanya dipakai di simulasi.
 
-## Isi bank saat ini (versi 2026.12.20c, 3168 soal)
+## Isi bank saat ini (versi 2026.12.27a, 3183 soal)
 
 **TWK**
 
@@ -120,7 +120,7 @@ Menambah soal: tambahkan objek ke `items`, lalu jalankan `python tools/validate_
 | Silogisme | 107 | 10 |
 | Penalaran induktif | 200 | 28 |
 | Analitis | 165 | 1 |
-| Berhitung | 112 | 0 |
+| Berhitung | 127 | 0 |
 | Deret angka | 86 | 0 |
 | Perbandingan kuantitatif | 32 | 18 |
 | Soal cerita | 136 | 12 |
